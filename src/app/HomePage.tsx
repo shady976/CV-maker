@@ -12,6 +12,7 @@ import {
   Zap,
 } from "lucide-react";
 import { TEMPLATE_IDS, TEMPLATE_META } from "@/components/templates";
+import { useCVStore } from "@/lib/store";
 import {
   LOCALES,
   LOCALE_LABELS,
@@ -377,6 +378,7 @@ function TemplateCard({
   return (
     <Link
       href="/builder"
+      onClick={() => useCVStore.getState().setTemplate(id)}
       className="group block overflow-hidden rounded-xl border border-[#e8e6df] bg-white transition-all hover:-translate-y-0.5 hover:shadow-lg"
     >
       <div className="relative aspect-[210/297] overflow-hidden bg-[#F8F8F8]">
