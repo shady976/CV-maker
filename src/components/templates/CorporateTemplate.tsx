@@ -92,6 +92,11 @@ export function CorporateTemplate({ cv, lang = "nl" }: TemplateProps) {
                       {dateRange(ed.startDate, ed.endDate, undefined, lang)}
                     </div>
                   </div>
+                  {ed.description && (
+                    <div className="text-[11.5px] italic break-words whitespace-pre-wrap">
+                      {ed.description}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

@@ -196,6 +196,10 @@ const NL: Dict = {
   "letter.subject.ph":
     "Sollicitatie naar de positie Senior Productontwerper",
   "letter.salutation": "Geachte",
+  "letter.salutation.generic": "Geachte heer/mevrouw,",
+  "letter.salutationField": "Aanhef",
+  "letter.salutation.hint":
+    "Leeg = automatisch op basis van ‘T.a.v.’. Ken je de naam? Schrijf bijv. ‘Geachte mevrouw Jansen,’.",
   "letter.opening": "Openingszin",
   "letter.opening.ph":
     "Met veel interesse heb ik kennisgenomen van jullie vacature voor…",
@@ -208,8 +212,51 @@ const NL: Dict = {
   "letter.signoff": "Met vriendelijke groet,",
   "letter.empty":
     "De brief is nog leeg. Vul de geadresseerde, de functietitel en de inhoud in om een sollicitatiebrief te genereren.",
-  "letter.attached": "Bijlage: CV",
+  "letter.attached": "Bijlage: cv",
   "toolbar.downloadLetter": "Brief downloaden",
+  "toolbar.downloadWord": "Word",
+  "toolbar.downloadWord.hint": "Download als bewerkbaar Word-document (.docx)",
+
+  // Cover letter — sender, sign-off & signature
+  "letter.section.sender": "Afzender (jij)",
+  "letter.sender.hint":
+    "Lege velden nemen we automatisch over uit je CV.",
+  "letter.senderName": "Naam",
+  "letter.senderName.ph": "Sanne de Vries",
+  "letter.senderAddress": "Straat + huisnummer",
+  "letter.senderAddress.ph": "Prinsengracht 45",
+  "letter.senderCity": "Postcode + plaats",
+  "letter.senderCity.ph": "1015 DK Amsterdam",
+  "letter.senderPhone": "Telefoon",
+  "letter.senderPhone.ph": "06 12 34 56 78",
+  "letter.senderEmail": "E-mail",
+  "letter.senderEmail.ph": "naam@voorbeeld.nl",
+  "letter.date.today": "Vandaag",
+  "letter.subject.label": "Betreft:",
+  "letter.subject.auto": "Sollicitatie naar de functie van {job}",
+  "letter.subject.hint":
+    "Leeg = automatisch uit de functietitel en het vacaturenummer.",
+  "letter.vacancyRef.label": "vacaturenummer",
+  "letter.attn": "T.a.v.",
+  "letter.section.signoff": "Afsluiting & handtekening",
+  "letter.signoffField": "Afsluitgroet",
+  "sig.title": "Handtekening",
+  "sig.draw": "Tekenen",
+  "sig.type": "Typen",
+  "sig.upload": "Uploaden",
+  "sig.drawHint": "Teken met je muis, vinger of stylus.",
+  "sig.clear": "Opnieuw",
+  "sig.use": "Gebruiken",
+  "sig.typePh": "Typ je naam",
+  "sig.style": "Kies een stijl",
+  "sig.uploadHint":
+    "Foto of scan van je handtekening op wit papier. De witte achtergrond wordt automatisch verwijderd.",
+  "sig.uploadButton": "Afbeelding kiezen",
+  "sig.current": "In de brief",
+  "sig.remove": "Verwijderen",
+  "sig.none":
+    "Nog geen handtekening — in de brief blijft ruimte over om na het printen met pen te tekenen.",
+  "sig.error": "Deze afbeelding kon niet worden gelezen. Probeer een PNG of JPG.",
 
   // Brief picker dialog (parallel to ProfessionPicker for CV)
   "brief.dialog.title": "Kies een voorbeeldbrief",
@@ -570,6 +617,10 @@ const EN: Dict = {
   "letter.subject.ph":
     "Application for Senior Product Designer",
   "letter.salutation": "Dear",
+  "letter.salutation.generic": "Dear Hiring Manager,",
+  "letter.salutationField": "Salutation",
+  "letter.salutation.hint":
+    "Empty = automatic, based on ‘Attn.’. Know the name? Write e.g. ‘Dear Ms Jansen,’.",
   "letter.opening": "Opening",
   "letter.opening.ph":
     "I am writing to apply for the Senior Product Designer role…",
@@ -582,8 +633,49 @@ const EN: Dict = {
   "letter.signoff": "Kind regards,",
   "letter.empty":
     "The letter is empty. Fill in the recipient, job title and body to generate a cover letter.",
-  "letter.attached": "Attached: CV",
+  "letter.attached": "Enclosure: CV",
   "toolbar.downloadLetter": "Download letter",
+  "toolbar.downloadWord": "Word",
+  "toolbar.downloadWord.hint": "Download as an editable Word document (.docx)",
+
+  "letter.section.sender": "Sender (you)",
+  "letter.sender.hint": "Empty fields are filled in from your CV automatically.",
+  "letter.senderName": "Name",
+  "letter.senderName.ph": "Sanne de Vries",
+  "letter.senderAddress": "Street + number",
+  "letter.senderAddress.ph": "Prinsengracht 45",
+  "letter.senderCity": "Postcode + city",
+  "letter.senderCity.ph": "1015 DK Amsterdam",
+  "letter.senderPhone": "Phone",
+  "letter.senderPhone.ph": "+31 6 12 34 56 78",
+  "letter.senderEmail": "Email",
+  "letter.senderEmail.ph": "name@example.com",
+  "letter.date.today": "Today",
+  "letter.subject.label": "Re:",
+  "letter.subject.auto": "Application for the position of {job}",
+  "letter.subject.hint":
+    "Empty = generated from the job title and vacancy reference.",
+  "letter.vacancyRef.label": "ref.",
+  "letter.attn": "Attn:",
+  "letter.section.signoff": "Sign-off & signature",
+  "letter.signoffField": "Closing phrase",
+  "sig.title": "Signature",
+  "sig.draw": "Draw",
+  "sig.type": "Type",
+  "sig.upload": "Upload",
+  "sig.drawHint": "Sign with your mouse, finger or stylus.",
+  "sig.clear": "Redo",
+  "sig.use": "Use",
+  "sig.typePh": "Type your name",
+  "sig.style": "Pick a style",
+  "sig.uploadHint":
+    "A photo or scan of your signature on white paper. The white background is removed automatically.",
+  "sig.uploadButton": "Choose image",
+  "sig.current": "In the letter",
+  "sig.remove": "Remove",
+  "sig.none":
+    "No signature yet — the letter leaves space to sign by hand after printing.",
+  "sig.error": "This image could not be read. Try a PNG or JPG.",
 
   "brief.dialog.title": "Pick a sample cover letter",
   "brief.dialog.subtitle":

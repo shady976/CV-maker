@@ -2,6 +2,11 @@ import { ALL_SECTIONS, type CoverLetter, type CV } from "./cv-types";
 
 export function makeEmptyCoverLetter(): CoverLetter {
   return {
+    senderName: "",
+    senderAddress: "",
+    senderCity: "",
+    senderPhone: "",
+    senderEmail: "",
     recipientCompany: "",
     recipientName: "",
     recipientAddress: "",
@@ -10,9 +15,12 @@ export function makeEmptyCoverLetter(): CoverLetter {
     vacancyRef: "",
     date: "",
     subject: "",
+    salutation: "",
     opening: "",
     body: "",
     closing: "",
+    signoff: "",
+    signature: "",
   };
 }
 

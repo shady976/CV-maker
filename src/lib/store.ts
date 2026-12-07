@@ -19,6 +19,7 @@ import type {
   SectionKey,
   TemplateId,
 } from "./cv-types";
+import { LETTER_PERSONAL_KEYS } from "./cv-types";
 import { uid } from "./utils";
 import {
   makeEmptyCoverLetter,
@@ -339,8 +340,20 @@ export const useCVStore = create<CVStore>()(
           },
         })),
 
+      // Example letters only carry the application itself: keep the writer's
+      // own sender details, closing and signature.
       loadCoverLetter: (letter) =>
-        set((s) => ({ cv: { ...s.cv, coverLetter: letter } })),
+        set((s) => {
+          const prev = s.cv.coverLetter ?? makeEmptyCoverLetter();
+          const kept: Partial<CoverLetter> = {};
+          for (const k of LETTER_PERSONAL_KEYS) kept[k] = prev[k] ?? "";
+          return {
+            cv: {
+              ...s.cv,
+              coverLetter: { ...makeEmptyCoverLetter(), ...letter, ...kept },
+            },
+          };
+        }),
 
       reset: () => set({ cv: makeEmptyCV() }),
       loadSample: () => set({ cv: makeSampleCV() }),

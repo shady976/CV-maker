@@ -178,6 +178,11 @@ function MainBlock({
               <div className="text-[12px] text-neutral-700 break-words">
                 {ed.school}
               </div>
+              {ed.description && (
+                <div className="text-[11px] text-neutral-500 break-words whitespace-pre-wrap">
+                  {ed.description}
+                </div>
+              )}
             </div>
           ))}
         </div>

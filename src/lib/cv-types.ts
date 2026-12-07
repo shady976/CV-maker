@@ -103,6 +103,14 @@ export const ALL_SECTIONS: SectionKey[] = [
 ];
 
 export interface CoverLetter {
+  // Sender (afzender). Optional: letters saved before these existed lack
+  // them, and an empty field falls back to the CV's personal details.
+  senderName?: string;
+  senderAddress?: string;
+  senderCity?: string;
+  senderPhone?: string;
+  senderEmail?: string;
+
   recipientCompany: string;
   recipientName: string;
   recipientAddress: string;
@@ -111,10 +119,28 @@ export interface CoverLetter {
   vacancyRef: string;
   date: string;
   subject: string;
+  // Empty = generated from the recipient name / locale.
+  salutation?: string;
   opening: string;
   body: string;
   closing: string;
+  // Empty = the locale's standard closing ("Met vriendelijke groet,").
+  signoff?: string;
+  // Signature image as a PNG data URL (drawn, typed or uploaded).
+  signature?: string;
 }
+
+// Fields that describe the writer rather than one application: they survive
+// loading an example letter.
+export const LETTER_PERSONAL_KEYS = [
+  "senderName",
+  "senderAddress",
+  "senderCity",
+  "senderPhone",
+  "senderEmail",
+  "signoff",
+  "signature",
+] as const satisfies ReadonlyArray<keyof CoverLetter>;
 
 export interface CV {
   personal: PersonalInfo;

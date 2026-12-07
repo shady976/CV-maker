@@ -8,3 +8,12 @@ export function cn(...inputs: ClassValue[]) {
 export function uid(prefix = "id") {
   return `${prefix}_${Math.random().toString(36).slice(2, 9)}${Date.now().toString(36).slice(-4)}`;
 }
+
+export function sanitizeFileName(name: string): string {
+  const cleaned = name
+    .normalize("NFKD")
+    .replace(/[^\p{L}\p{N}\s_.-]/gu, "")
+    .replace(/\s+/g, "_")
+    .trim();
+  return cleaned || "cv";
+}

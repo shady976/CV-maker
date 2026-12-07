@@ -90,6 +90,11 @@ export function CreativeTemplate({ cv, lang = "nl" }: TemplateProps) {
                       {dateRange(ed.startDate, ed.endDate, undefined, lang)}
                     </span>
                   </div>
+                  {ed.description && (
+                    <div className="text-[11px] text-neutral-500 break-words whitespace-pre-wrap">
+                      {ed.description}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

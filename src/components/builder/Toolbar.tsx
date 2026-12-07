@@ -5,6 +5,7 @@ import {
   Download,
   FilePlus,
   FileText,
+  FileType,
   ImageOff,
   Image as ImageOn,
   Languages,
@@ -101,6 +102,34 @@ export function Toolbar({
         }
         const downloadName = trimmed ? `CV_${trimmed}` : "CV";
         await downloadCVAsPdf(node, { fileName: downloadName });
+      }
+    } catch (err) {
+      console.error(err);
+      alert(t("toolbar.downloadError"));
+    } finally {
+      setDownloading(false);
+    }
+  }
+
+  async function handleDownloadWord() {
+    if (downloading) return;
+    const trimmed = fileName?.trim();
+    try {
+      setDownloading(true);
+      const cv = useCVStore.getState().cv;
+      // Loaded on demand: keeps the docx library out of the initial bundle.
+      const { downloadCVAsDocx, downloadCoverLetterAsDocx } = await import(
+        "@/lib/docx"
+      );
+      if (isLetter) {
+        const downloadName = trimmed ? `Brief_${trimmed}` : "Brief";
+        await downloadCoverLetterAsDocx(cv, locale, { fileName: downloadName });
+      } else {
+        const downloadName = trimmed ? `CV_${trimmed}` : "CV";
+        await downloadCVAsDocx(cv, locale, {
+          fileName: downloadName,
+          includePhoto: templateHasPhoto && !photoHidden,
+        });
       }
     } catch (err) {
       console.error(err);
@@ -366,6 +395,18 @@ export function Toolbar({
             <span className="hidden sm:inline">{t("toolbar.downloadAts")}</span>
           </Button>
         )}
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={handleDownloadWord}
+          disabled={downloading}
+          aria-label={t("toolbar.downloadWord.hint")}
+          title={t("toolbar.downloadWord.hint")}
+        >
+          <FileType className="h-4 w-4" />
+          {/* Labelled on phones too: its icon is easy to confuse with Print. */}
+          <span>{t("toolbar.downloadWord")}</span>
+        </Button>
         <Button
           variant="primary"
           size="sm"
