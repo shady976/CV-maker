@@ -21,10 +21,10 @@ const nextConfig: NextConfig = {
         value: "max-age=63072000; includeSubDomains; preload",
       },
       {
-        // Report-only for now: violations are logged in the browser console
-        // but nothing is blocked. Rename the key to "Content-Security-Policy"
-        // once the console shows no violations.
-        key: "Content-Security-Policy-Report-Only",
+        // Enforced. Checked with no violations across the editor, print and
+        // the PDF/Word exports. To roll back, rename the key to
+        // "Content-Security-Policy-Report-Only".
+        key: "Content-Security-Policy",
         value: [
           "default-src 'self'",
           "script-src 'self' 'unsafe-inline'",
